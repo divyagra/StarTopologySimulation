@@ -1,0 +1,17 @@
+[Unit]
+Description=Star Topology Hub (Flask Portal + DHCP + Star Server)
+After=network-online.target NetworkManager.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/star/
+ExecStart=/usr/bin/python3 /home/star/hub.py
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
